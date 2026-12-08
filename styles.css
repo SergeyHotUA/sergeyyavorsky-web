@@ -1,0 +1,461 @@
+/* Personal site for Sergey Yavorsky — inspired by iA Writer document layout.
+   Fonts: iA Writer Quattro S and Mono S, SIL Open Font License
+   (github.com/iaolo/iA-Fonts). */
+
+@font-face {
+  font-family: "iA Quattro";
+  src: url("/fonts/iAWriterQuattroS-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Quattro";
+  src: url("/fonts/iAWriterQuattroS-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Quattro";
+  src: url("/fonts/iAWriterQuattroS-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Quattro";
+  src: url("/fonts/iAWriterQuattroS-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Mono";
+  src: url("/fonts/iAWriterMonoS-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Mono";
+  src: url("/fonts/iAWriterMonoS-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fbfbfa;
+  --ink: #1a1a1a;
+  --soft: #5c5c5b;
+  --syntax: #ababa9;
+  --rule: #e4e4e1;
+  --caret: #16a0ff;
+  --select: rgba(22, 160, 255, 0.2);
+  --measure: 42rem;
+  --text: "iA Quattro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: "iA Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1c1c;
+    --ink: #dcdcda;
+    --soft: #a3a3a1;
+    --syntax: #5f5f5e;
+    --rule: #2e2e2d;
+    --caret: #3db0ff;
+    --select: rgba(61, 176, 255, 0.28);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.68;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--caret);
+  accent-color: var(--caret);
+}
+
+::selection {
+  background: var(--select);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--caret);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.top,
+main,
+.foot {
+  width: 100%;
+  max-width: calc(var(--measure) + 3rem);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.top a:hover {
+  color: var(--ink);
+}
+
+.top .path {
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 44px;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+main {
+  padding-top: clamp(1.75rem, 6vh, 4rem);
+  padding-bottom: 3.5rem;
+}
+
+h1,
+h2,
+h3 {
+  position: relative;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: 1em;
+  margin-top: 3.25rem;
+  margin-bottom: 0.85rem;
+}
+
+h1::before,
+h2::before,
+h3::before {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.55em;
+  color: var(--syntax);
+  font-weight: 400;
+}
+
+h1::before {
+  content: "#";
+}
+
+h2::before {
+  content: "##";
+}
+
+p {
+  margin: 0 0 1.15em;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--syntax);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s ease-out;
+}
+
+a:hover {
+  text-decoration-color: var(--caret);
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.12em;
+  margin-left: 0.12em;
+  vertical-align: -0.2em;
+  border-radius: 1px;
+  background: var(--caret);
+  animation: blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.intro {
+  margin-bottom: 1.75rem;
+}
+
+.portrait {
+  margin: 0 0 0.5rem;
+  max-width: 18rem;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: rise 0.7s ease-out 0.15s forwards;
+}
+
+.portrait img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--rule);
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apps {
+  list-style: none;
+  margin: 0 0 1.15em;
+  padding: 0;
+}
+
+.apps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.apps > li:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.apps > li::before {
+  content: none;
+}
+
+.apps .app-title {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.apps .app-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--caret);
+}
+
+.apps .note {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+ul.links {
+  list-style: none;
+  margin: 0 0 1.15em;
+  padding: 0;
+}
+
+ul.links > li {
+  position: relative;
+}
+
+ul.links > li::before {
+  content: "-";
+  position: absolute;
+  right: 100%;
+  margin-right: 0.7em;
+  color: var(--syntax);
+}
+
+ul.links li + li {
+  margin-top: 0.35em;
+}
+
+.links a {
+  white-space: nowrap;
+}
+
+.links .note {
+  margin-left: 0;
+  font-size: 0.9375rem;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.links .note.mono {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.stack {
+  list-style: none;
+  margin: 0 0 1.15em;
+  padding: 0;
+}
+
+.stack > li {
+  position: relative;
+}
+
+.stack > li::before {
+  content: "-";
+  position: absolute;
+  right: 100%;
+  margin-right: 0.7em;
+  color: var(--syntax);
+}
+
+.stack li + li {
+  margin-top: 0.35em;
+}
+
+.stack .note {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.foot {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 2;
+  color: var(--soft);
+}
+
+.foot p {
+  margin: 0;
+}
+
+.foot a {
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.foot a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  h1::before,
+  h2::before {
+    position: static;
+    margin-right: 0.4em;
+  }
+
+  ul.links,
+  .stack {
+    padding-left: 1.1em;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .top nav {
+    gap: 1rem;
+  }
+
+  .foot {
+    line-height: 2.5;
+  }
+
+  .links .note,
+  .links a {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+
+  .portrait {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
