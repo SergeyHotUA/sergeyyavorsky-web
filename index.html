@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
-    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/styles.css?v=7" />
     <link rel="icon" href="/images/portrait.png" type="image/png" />
   </head>
   <body>
@@ -25,23 +25,29 @@
 
     <main>
       <h1>Sergey Yavorsky</h1>
-      <p class="intro">
-        I'm Sergey, an iOS and macOS engineer from Ukraine. I ship consumer apps,
-        own App Store releases end to end, and lead small product teams. I care
-        about clean architecture, reliable subscriptions, and tools that make
-        everyday life a little sharper.
-        <span class="caret" aria-hidden="true"></span>
-      </p>
-
-      <figure class="portrait">
-        <img
-          src="/images/portrait.png"
-          alt="Sergey Yavorsky"
-          width="460"
-          height="460"
-          fetchpriority="high"
-        />
-      </figure>
+      <div class="hero">
+        <figure class="portrait">
+          <img
+            src="/images/portrait.png"
+            alt="Sergey Yavorsky"
+            width="460"
+            height="460"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="hero-copy">
+          <p class="intro">
+            iOS and macOS engineer from Ukraine. I ship consumer apps, own App
+            Store releases end&nbsp;to&nbsp;end, and lead small product teams.
+          </p>
+          <p class="intro">
+            I care about clean architecture, reliable subscriptions, and tools
+            that make everyday life a little sharper. I take each app from the
+            first screen through review, rollout, and support.
+            <span class="caret" aria-hidden="true"></span>
+          </p>
+        </div>
+      </div>
 
       <h2 id="apps">My apps</h2>
       <ul class="apps">

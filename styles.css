@@ -254,13 +254,19 @@ a:hover {
   }
 }
 
-.intro {
-  margin-bottom: 1.75rem;
+.hero {
+  display: grid;
+  grid-template-columns: 13.75rem minmax(0, 1fr);
+  column-gap: 1.85rem;
+  align-items: center;
+}
+
+.intro:last-child {
+  margin-bottom: 0;
 }
 
 .portrait {
-  margin: 0 0 0.5rem;
-  max-width: 18rem;
+  margin: 0;
   opacity: 0;
   transform: translateY(8px);
   animation: rise 0.7s ease-out 0.15s forwards;
@@ -270,7 +276,7 @@ a:hover {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  background: var(--rule);
+  border-radius: 50%;
 }
 
 @keyframes rise {
@@ -490,6 +496,16 @@ ul.links li + li {
 
   h1 {
     font-size: 1.5rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+    justify-items: start;
+  }
+
+  .portrait {
+    width: 16rem;
   }
 
   .top nav {
