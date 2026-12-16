@@ -256,12 +256,16 @@ a:hover {
 
 .hero {
   display: grid;
-  grid-template-columns: 17.5rem minmax(0, 1fr);
-  column-gap: 1.85rem;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  column-gap: 1.65rem;
   align-items: center;
 }
 
-.intro:last-child {
+.hero-copy .intro {
+  margin-bottom: 0.9em;
+}
+
+.hero-copy .intro:last-child {
   margin-bottom: 0;
 }
 
@@ -491,7 +495,7 @@ ul.links li + li {
   }
 
   .portrait {
-    width: 16rem;
+    width: 13.5rem;
   }
 }
 
