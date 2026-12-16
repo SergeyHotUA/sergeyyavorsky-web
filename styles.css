@@ -299,6 +299,11 @@ a:hover {
   border-top: 1px solid var(--rule);
 }
 
+.apps > li.app {
+  gap: 0.28rem;
+  padding: 1.05rem 0 1.1rem;
+}
+
 .apps > li::before {
   content: none;
 }
@@ -306,6 +311,47 @@ a:hover {
 .apps .app-title {
   font-weight: 700;
   text-decoration: none;
+}
+
+.apps > li.app .app-title {
+  display: block;
+  font-size: 1em;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.14em;
+}
+
+.apps > li.app .app-title:hover {
+  text-decoration-color: var(--caret);
+}
+
+.apps > li.app .app-summary {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.app-links {
+  margin: 0.2rem 0 0;
+  font-size: 0.84em;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.app-links a {
+  color: inherit;
+}
+
+.app-links .chunk {
+  white-space: nowrap;
+}
+
+.app-links .chunk + .chunk {
+  margin-left: 0.35em;
 }
 
 .apps .app-title:hover {
