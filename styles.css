@@ -58,7 +58,7 @@
   --rule: #e4e4e1;
   --caret: #16a0ff;
   --select: rgba(22, 160, 255, 0.2);
-  --measure: 42rem;
+  --measure: 45.75rem;
   --text: "iA Quattro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --mono: "iA Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light dark;
@@ -256,7 +256,7 @@ a:hover {
 
 .hero {
   display: grid;
-  grid-template-columns: 13.75rem minmax(0, 1fr);
+  grid-template-columns: 17.5rem minmax(0, 1fr);
   column-gap: 1.85rem;
   align-items: center;
 }
@@ -488,16 +488,7 @@ ul.links li + li {
   }
 }
 
-@media (max-width: 640px) {
-  body {
-    font-size: 1.0625rem;
-    line-height: 1.65;
-  }
-
-  h1 {
-    font-size: 1.5rem;
-  }
-
+@media (max-width: 720px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.75rem;
@@ -506,6 +497,17 @@ ul.links li + li {
 
   .portrait {
     width: 16rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1 {
+    font-size: 1.5rem;
   }
 
   .top nav {
