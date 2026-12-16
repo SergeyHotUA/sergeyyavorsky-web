@@ -289,8 +289,9 @@ a:hover {
 .apps > li {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.15rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 0.8rem;
+  align-items: start;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -300,8 +301,25 @@ a:hover {
 }
 
 .apps > li.app {
-  gap: 0.28rem;
   padding: 1.05rem 0 1.1rem;
+}
+
+.app-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: 0.12rem;
+  border-radius: 22%;
+  object-fit: cover;
+}
+
+.app-body {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.apps > li.app .app-body {
+  gap: 0.28rem;
 }
 
 .apps > li::before {
