@@ -453,11 +453,13 @@ ul.links li + li {
 }
 
 .foot {
-  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1.35rem;
   padding-bottom: 3rem;
+  border-top: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: 0.8125rem;
-  line-height: 2;
+  line-height: 1.85;
   color: var(--soft);
 }
 
@@ -466,12 +468,19 @@ ul.links li + li {
 }
 
 .foot a {
-  color: var(--soft);
+  color: inherit;
   white-space: nowrap;
 }
 
-.foot a:hover {
-  color: var(--ink);
+.foot .sep {
+  white-space: nowrap;
+}
+
+.foot-legal {
+  margin-top: 0.85rem;
+  max-width: 42rem;
+  line-height: 1.55;
+  color: var(--syntax);
 }
 
 @media (max-width: 760px) {
@@ -514,7 +523,11 @@ ul.links li + li {
   }
 
   .foot {
-    line-height: 2.5;
+    line-height: 2.15;
+  }
+
+  .foot a {
+    white-space: normal;
   }
 
   .links .note,
